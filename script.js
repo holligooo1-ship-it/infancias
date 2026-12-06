@@ -66,3 +66,26 @@ window.addEventListener('click', function(event) {
     modal.style.display = "none";
   }
 });
+// ===== ACORDEÓN DE VIDEOS Y GUIONES (PESTAÑA VOCES) =====
+function toggleAcordeon(boton) {
+  const item = boton.closest('.video-item, .guion-item');
+  if (!item) return;
+
+  const contenido = item.querySelector('.video-contenido, .guion-contenido');
+  if (!contenido) return;
+
+  const estaAbierto = item.classList.toggle('abierto');
+
+  if (estaAbierto) {
+    // Ajustar la altura al contenido real (evita transiciones instantáneas)
+    contenido.style.maxHeight = contenido.scrollHeight + 40 + 'px';
+
+    // Cargar el iframe de YouTube solo cuando se abre (rendimiento)
+    const iframe = item.querySelector('iframe[data-src]');
+    if (iframe && !iframe.getAttribute('src')) {
+      iframe.setAttribute('src', iframe.dataset.src);
+    }
+  } else {
+    contenido.style.maxHeight = '0px';
+  }
+}
