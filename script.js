@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
         b.classList.remove('active');
         b.setAttribute('aria-selected', 'false');
       });
-      
+
       // 2. Ocultar TODOS los contenidos
       contenidos.forEach(function (c) {
         c.classList.remove('active');
@@ -19,15 +19,25 @@ document.addEventListener('DOMContentLoaded', function () {
       // 3. Activar el botón que se presionó
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
-      
+
       // 4. Buscar el ID del contenido y mostrarlo
       const destinoId = btn.getAttribute('data-tab');
       const destino = document.getElementById(destinoId);
-      
+
       if (destino) {
         destino.classList.add('active');
       } else {
         console.error("No se encontró el contenido para la pestaña:", destinoId);
+      }
+
+      // 5. En móvil, centrar la pestaña activa dentro del nav horizontal
+      if (window.innerWidth <= 720) {
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      // 6. Subir al inicio del contenido al cambiar de pestaña (móvil)
+      if (window.innerWidth <= 720) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
   });
@@ -37,35 +47,49 @@ document.addEventListener('DOMContentLoaded', function () {
 function toggleDetalle(boton) {
   const detalles = boton.nextElementSibling;
   if (!detalles) return;
-  
+
   const estaAbierto = detalles.classList.toggle('abierto');
-  
+
   // Cambiar el texto del botón dependiendo del estado
-  if (boton.textContent.trim() === 'Ver acciones') {
+  if (boton.textContent.trim() === 'Ver acciones' || boton.textContent.trim() === 'Ocultar acciones') {
     boton.textContent = estaAbierto ? 'Ocultar acciones' : 'Ver acciones';
   } else {
     boton.textContent = estaAbierto ? 'Ver menos' : 'Ver más';
   }
 }
-// ===== FUNCIÓN PARA ABRIR Y CERRAR IMÁGENES =====
+
+// ===== FUNCIÓN PARA ABRIR Y CERRAR IMÁGENES (LIGHTBOX) =====
 function abrirModal(rutaImagen) {
   const modal = document.getElementById("miModal");
   const imgModal = document.getElementById("imgModal");
   modal.style.display = "block";
   imgModal.src = rutaImagen;
+  document.body.style.overflow = "hidden";   // bloquea el scroll del fondo
 }
 
 function cerrarModal() {
   document.getElementById("miModal").style.display = "none";
+  document.body.style.overflow = "";          // restaura el scroll
 }
 
 // Cerrar la ventana si se hace clic afuera de la imagen
-window.addEventListener('click', function(event) {
+window.addEventListener('click', function (event) {
   const modal = document.getElementById("miModal");
   if (event.target == modal) {
-    modal.style.display = "none";
+    cerrarModal();
   }
 });
+
+// Cerrar la ventana con la tecla ESC (accesibilidad)
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById("miModal");
+    if (modal && modal.style.display === "block") {
+      cerrarModal();
+    }
+  }
+});
+
 // ===== ACORDEÓN DE VIDEOS Y GUIONES (PESTAÑA VOCES) =====
 function toggleAcordeon(boton) {
   const item = boton.closest('.video-item, .guion-item');
