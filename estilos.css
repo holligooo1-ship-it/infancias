@@ -827,3 +827,187 @@ footer::after  { content: ' 🌈'; }
 .galeria-item img {
   cursor: zoom-in; /* Para que el cursor indique que se puede ampliar */
 }
+/* ===== ACORDEÓN DE VIDEOS Y GUIONES (PESTAÑA VOCES) ===== */
+.video-acordeon, .guion-acordeon {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.video-item, .guion-item {
+  background: linear-gradient(135deg, #fff, #fff5f8);
+  border-radius: 20px;
+  border: 3px solid var(--rosa-suave);
+  overflow: hidden;
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.video-item:hover, .guion-item:hover {
+  box-shadow: 0 8px 20px rgba(255, 143, 171, 0.2);
+}
+
+.guion-item {
+  border-style: dashed;
+  border-color: var(--amarillo);
+  background: #fff;
+}
+
+.guion-item.abierto {
+  border-style: solid;
+  border-color: var(--menta);
+  box-shadow: 0 8px 20px rgba(122, 224, 193, 0.25);
+}
+
+.video-toggle, .guion-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: 'Baloo 2', cursive;
+  text-align: left;
+  gap: 15px;
+  transition: background 0.2s;
+}
+
+.video-toggle:hover, .guion-toggle:hover {
+  background: rgba(255, 194, 209, 0.18);
+}
+
+.video-info strong, .guion-toggle strong {
+  color: var(--lila);
+  font-size: 1.15rem;
+  display: block;
+  font-family: 'Baloo 2', cursive;
+}
+
+.video-info span {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  display: block;
+  margin-top: 2px;
+}
+
+.titulo-guion {
+  color: var(--texto);
+  font-size: 0.9rem;
+  font-style: italic;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
+  display: block;
+  margin-top: 4px;
+}
+
+.video-icono {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rosa), var(--lila));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: transform 0.35s ease;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(184, 146, 255, 0.35);
+}
+
+.video-item.abierto .video-icono {
+  transform: rotate(90deg);
+}
+
+.guion-icono {
+  font-size: 1.1rem;
+  color: var(--lila);
+  transition: transform 0.35s ease;
+  flex-shrink: 0;
+}
+
+.guion-item.abierto .guion-icono {
+  transform: rotate(180deg);
+  color: var(--menta);
+}
+
+.video-contenido, .guion-contenido {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.3s ease;
+  padding: 0 22px;
+}
+
+.video-item.abierto .video-contenido,
+.guion-item.abierto .guion-contenido {
+  padding: 0 22px 22px;
+}
+
+.video-descripcion {
+  margin-bottom: 14px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.guion-texto {
+  background: #fff8f0;
+  padding: 22px;
+  border-radius: 14px;
+  border-left: 5px solid var(--amarillo);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--texto-suave);
+}
+
+.guion-texto p {
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.guion-texto h5 {
+  color: var(--lila);
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.05rem;
+  margin: 18px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px dashed var(--rosa-suave);
+}
+
+.guion-texto h5:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .video-info strong, .guion-toggle strong { font-size: 1rem; }
+  .video-info span { font-size: 0.82rem; }
+  .titulo-guion { font-size: 0.82rem; }
+  .video-toggle, .guion-toggle { padding: 14px 16px; }
+  .video-contenido, .guion-contenido { padding: 0 16px; }
+  .video-item.abierto .video-contenido,
+  .guion-item.abierto .guion-contenido { padding: 0 16px 16px; }
+  .guion-texto { padding: 16px; }
+}
