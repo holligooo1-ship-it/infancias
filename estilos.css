@@ -1011,3 +1011,142 @@ footer::after  { content: ' 🌈'; }
   .guion-item.abierto .guion-contenido { padding: 0 16px 16px; }
   .guion-texto { padding: 16px; }
 }
+/* ============================================================
+   OPTIMIZACIÓN MÓVIL — pegar AL FINAL de estilos.css
+   ============================================================ */
+
+/* Evita scroll horizontal accidental sin romper position:sticky */
+html { overflow-x: clip; }
+
+/* Imágenes responsivas por defecto */
+img { max-width: 100%; height: auto; }
+
+/* Quita el retardo de 300 ms al tocar botones */
+button, a, .video-toggle, .guion-toggle {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(255, 143, 171, 0.25);
+}
+
+/* Los grids nunca se desbordan aunque la pantalla sea angosta */
+.grid-autores   { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.galeria-fichas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+
+/* Botón de cerrar el modal: grande, fijo y centrado */
+.cerrar-modal {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1;
+  padding-bottom: 4px;
+  z-index: 1001;
+  transition: background 0.2s;
+}
+.cerrar-modal:hover { background: var(--rosa); }
+
+/* Imagen del modal: nunca más alta que la pantalla */
+.modal-contenido {
+  width: auto;
+  max-width: 100%;
+  max-height: 80vh;
+  height: auto;
+}
+
+/* ============================================================
+   PANTALLAS PEQUEÑAS (< 720px) — celulares y tablets verticales
+   ============================================================ */
+@media (max-width: 720px) {
+
+  /* ---- NAV: una sola fila con scroll horizontal ---- */
+  nav {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  nav button {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    min-height: 44px;              /* tamaño táctil recomendado */
+    white-space: nowrap;
+  }
+  nav button .icono-svg { width: 22px; height: 22px; }
+
+  /* ---- Header ---- */
+  header { padding: 45px 16px 40px; }
+  header h1 { font-size: 1.5rem; }
+  header p  { font-size: 0.95rem; }
+
+  /* ---- Texto justificado se ve mal en pantallas angostas ---- */
+  p { text-align: left; }
+
+  /* ---- Menos relleno en tarjetas ---- */
+  .card, .bloque, .ruta-card, .referencias { padding: 22px 18px; }
+  .evento .contenido { padding: 18px 16px; }
+  .evento .emoji     { font-size: 1.7rem; }
+
+  /* ---- Foto de integrantes más pequeña ---- */
+  .integrante     { padding: 18px; }
+  .integrante img { width: 150px; height: 150px; border-width: 5px; }
+
+  /* ---- Referencias: menos sangría para que quepan las URLs ---- */
+  .referencias p {
+    padding-left: 22px;
+    text-indent: -22px;
+    font-size: 0.92rem;
+    word-break: break-word;
+  }
+
+  /* ---- Galería de fichas: 2 columnas legibles ---- */
+  .galeria-fichas   { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .galeria-item     { padding: 10px; }
+  .galeria-item img { min-height: 140px; object-fit: cover; }
+
+  /* ---- Matrices: imagen legible ---- */
+  .matriz-card .contenedor-imagen { min-height: 180px; }
+
+  /* ---- Acordeón de videos y guiones ---- */
+  .video-toggle, .guion-toggle { padding: 14px 16px; min-height: 56px; }
+  .video-contenido, .guion-contenido { padding: 0 16px; }
+  .video-item.abierto .video-contenido,
+  .guion-item.abierto .guion-contenido { padding: 0 16px 16px; }
+  .video-info strong, .guion-toggle strong { font-size: 1rem; }
+  .video-info span   { font-size: 0.82rem; }
+  .titulo-guion      { font-size: 0.8rem; }
+  .guion-texto       { padding: 16px; font-size: 0.92rem; }
+
+  /* ---- Footer ---- */
+  footer { padding: 24px 16px; font-size: 0.82rem; }
+}
+
+/* ============================================================
+   PANTALLAS MUY PEQUEÑAS (< 400px) — iPhone SE, etc.
+   ============================================================ */
+@media (max-width: 400px) {
+  header h1 { font-size: 1.3rem; }
+  h2        { font-size: 1.3rem; }
+
+  .integrante img { width: 130px; height: 130px; }
+
+  .galeria-fichas { grid-template-columns: 1fr; }
+
+  .stat-box { width: 100%; min-width: 0; }
+
+  nav button { font-size: 0.82rem; padding: 9px 14px; }
+}
